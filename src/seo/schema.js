@@ -185,7 +185,7 @@ export function structuredData(l) {
           'A company in Higashinada, Kobe, Japan. It runs the security brand Yuki Security (traffic and event guarding), the creative studio Yuki Lab (裕輝ラボ) and the music label Yuki Record (裕輝レコード).'),
         address: ADDRESS(l),
         sameAs: [COMPANY.registry],
-        brand: [{ '@type': 'Brand', name: 'Yuki Security' }, { '@type': 'Brand', name: '裕輝ラボ', alternateName: 'Yuki Lab' }, { '@type': 'Brand', name: '裕輝レコード', alternateName: 'Yuki Record' }],
+        brand: [{ '@type': 'Brand', name: 'Yuki Security' }, { '@type': 'Brand', name: '裕輝ラボ', alternateName: 'Yuki Lab' }, { '@type': 'Brand', name: '裕輝レコード', alternateName: 'Yuki Record' }, { '@type': 'Brand', name: 'オトヒラク', alternateName: 'OTOHIRAKU', url: 'https://otohiraku.com/' }],
         subOrganization: [{ '@id': ORG }, { '@id': LABEL }],
       },
       {
