@@ -1215,6 +1215,25 @@ html.menu-open { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .label-disc { animation: none; } }
 
+/* オトヒラク: our music discovery app, under the label card */
+.oto-card { margin-top: 16px; background: linear-gradient(120deg, #003e46, #006c73 60%, #0b4f5a); }
+.oto-card::before { background: radial-gradient(closest-side, rgba(255, 132, 109, 0.26), transparent); }
+.oto-card .label-eyebrow { color: #ffa28c; }
+.oto-card h3 .label-en, .oto-card .label-link small { color: #a9eae2; }
+.oto-card p:not(.label-eyebrow) { color: #d5f4ef; }
+.oto-mark {
+  position: relative; width: 92px; height: 92px; border-radius: 26px; display: grid; place-items: center; background: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12), 0 10px 22px rgba(0, 0, 0, 0.35);
+}
+.oto-mark svg { width: 62%; height: 62%; }
+.oto-link { padding: 12px 16px 12px 18px; background: #fff; color: #00545c; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.4); }
+.oto-link:hover { box-shadow: 0 0 0 2px #ff846d, 0 10px 20px -8px rgba(0, 0, 0, 0.45); }
+.oto-card .oto-link small { color: #006c73; }
+@media (max-width: 600px) {
+  .oto-mark { grid-row: 1 / span 2; width: 68px; height: 68px; border-radius: 20px; }
+  .oto-link { justify-content: space-between; }
+}
+
 /* LP showcase (web aisle) */
 .showcase { margin-top: 64px; }
 .showcase-head { text-align: center; max-width: 640px; margin: 0 auto 32px; }
