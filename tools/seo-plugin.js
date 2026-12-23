@@ -8,6 +8,7 @@
 // those attributes and the English file swaps them in. Structured data (JSON-LD) comes from
 // src/seo/schema.js, and the FAQPage data is read straight from the FAQ section, so it always matches.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { tagAllPages } from './google-tag.js';
 import { resolve } from 'node:path';
 import { structuredData, companyStructuredData, recordStructuredData } from '../src/seo/schema.js';
 import { buildPages, STATIC_PAGES, UPDATED, SITE } from './pages.js';
@@ -229,6 +230,7 @@ export default function seoPages() {
       await writeFile(file, stripEn(html));
       const pages = await writeGeneratedPages(outDir, html);
       await writeLlmsFull(outDir, html, pages);
+      await tagAllPages(outDir); // Google tag on every page, last so generated pages get it too
     },
   };
 }
