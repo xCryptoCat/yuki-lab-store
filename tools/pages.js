@@ -601,7 +601,7 @@ ${ldTag(graph)}
     <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 14h11l7 12 7-12h11L37 34v16H27V34z"/></svg></span>
     <span class="brand-text"><strong>Yuki Lab</strong><small>裕輝ラボ</small></span>
   </a>
-  <nav class="pg-nav" aria-label="${T(l, 'メニュー', 'Menu')}">${navLinks.map(([h, t]) => `<a href="${pre(l)}${h}">${t}</a>`).join('')}<a class="pg-lang" href="${pre(l === 'ja' ? 'en' : 'ja')}${p.path}" hreflang="${l === 'ja' ? 'en' : 'ja'}" lang="${l === 'ja' ? 'en' : 'ja'}">${l === 'ja' ? 'English' : '日本語'}</a></nav>
+  <nav class="pg-nav" aria-label="${T(l, 'メニュー', 'Menu')}">${navLinks.map(([h, t]) => `<a href="${pre(l)}${h}">${t}</a>`).join('')}<a class="pg-lang" href="${pre(l === 'ja' ? 'en' : 'ja')}${p.path}" hreflang="${l === 'ja' ? 'en' : 'ja'}">${l === 'ja' ? 'English' : '日本語'}</a></nav>
   <a class="btn btn-gold btn-sm" href="${contact(l)}">${T(l, 'ご相談', 'Contact')}</a>
 </header>
 <main id="main">
