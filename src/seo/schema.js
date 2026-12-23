@@ -38,43 +38,43 @@ const WEBSITE = `${SITE}/#website`;
 
 const GAMES = [
   {
-    ja: 'ユキゾウダッシュ', en: 'Yukizo Dash', apple: '6761814027', play: 'com.yukizo.app', web: 'https://yukizo-landing.vercel.app/',
+    ja: 'ユキゾウダッシュ', en: 'Yukizo Dash', slug: 'yukizo-dash', apple: '6761814027', play: 'com.yukizo.app', web: 'https://yukizo-landing.vercel.app/',
     genre: ['Runner', 'Action'],
     dja: '子ゾウの警備員ユキゾウが夜の地下鉄を全力ダッシュする2Dランゲーム。神戸の地下鉄がモデルの駅も登場。ブラウザでも試せます。',
     den: "A 2D runner where Yukizo, a young elephant security guard, sprints through the subway at night, with stations modelled on Kobe's subway. Also playable in the browser.",
   },
   {
-    ja: 'ヒーローカンパニー', en: 'Hero Company', apple: '6765558986', play: 'com.sunchin.securitycompanysim',
+    ja: 'ヒーローカンパニー', en: 'Hero Company', slug: 'hero-company', apple: '6765558986', play: 'com.sunchin.securitycompanysim',
     genre: ['Simulation', 'Management'],
     dja: '警備会社の社長になり、隊員を採用・育成して現場に配置し、10年（120ヶ月）で街のヒーローをめざす経営シミュレーション。',
     den: 'A management sim: run a security company, hire, train and dispatch guards, and grow into the town\'s heroes over 10 years (120 months).',
   },
   {
-    ja: 'ユキゾウ面接官シミュレーター', en: 'Yukizo the Interviewer', apple: '6767138180', play: 'com.yukizou.interviewer',
+    ja: 'ユキゾウ面接官シミュレーター', en: 'Yukizo the Interviewer', slug: 'yukizo-interviewer', apple: '6767138180', play: 'com.yukizou.interviewer',
     genre: ['Simulation'],
     dja: '履歴書・面接・チャットで求職者の本性を見抜く採用シミュレーション。全10ラウンド、最終ランクはSSSまで。',
     den: 'A hiring sim: read CVs, interview and chat to see through each applicant. 10 rounds, ranks up to SSS.',
   },
   {
-    ja: 'ユキゾウのまちがい探し', en: "Yukizo's Spot the Difference", apple: '6763910483', play: 'com.yukizo.detectiveduty',
+    ja: 'ユキゾウのまちがい探し', en: "Yukizo's Spot the Difference", slug: 'yukizo-spot-the-difference', apple: '6763910483', play: 'com.yukizo.detectiveduty',
     genre: ['Puzzle'],
     dja: 'ユキゾウといっしょに2枚の絵からまちがいを探すゲーム。3つのゲームモード。',
     den: 'Find the differences between two pictures with Yukizo, in three game modes.',
   },
   {
-    ja: 'パワースキャナー', en: 'Power Scanner', apple: '6762236525', play: 'com.powerscanner.app',
+    ja: 'パワースキャナー', en: 'Power Scanner', slug: 'power-scanner', apple: '6762236525', play: 'com.powerscanner.app',
     genre: ['Card battle'],
     dja: 'カメラでスキャンしたものが、レア度つきのバトルカードになるカードバトルゲーム。',
     den: 'Scan anything with your camera and it becomes a battle card with its own rarity.',
   },
   {
-    ja: 'あのゲーム', en: 'That Game', apple: '6803750264', play: 'com.anogame.app',
+    ja: 'あのゲーム', en: 'That Game', slug: 'that-game', apple: '6803750264', play: 'com.anogame.app',
     genre: ['Battle', 'Party'],
     dja: 'チャージ・波・ガードを同時に出し合う読み合いバトル。登録なしですぐ遊べます。',
     den: 'Charge, wave, guard: a mind-reading battle where both players move at once. No sign-up needed.',
   },
   {
-    ja: 'レーダークエスト', en: 'Radar Quest', apple: '6780334604', play: 'com.yuki.tankenquest',
+    ja: 'レーダークエスト', en: 'Radar Quest', slug: 'radar-quest', apple: '6780334604', play: 'com.yuki.tankenquest',
     genre: ['RPG', 'Location-based'],
     dja: '地図ではなくレーダーを頼りに実際に街を歩いて遊ぶ位置情報RPG。神戸・明石・芦屋・西宮・尼崎の238スポット。',
     den: 'A location RPG you play by walking around town with a radar instead of a map: 238 spots across Kobe, Akashi, Ashiya, Nishinomiya and Amagasaki.',
@@ -82,17 +82,17 @@ const GAMES = [
 ];
 
 const SERVICES = [
-  ['ゲーム制作', 'Game development', '企画・キャラクター・開発まで、スマホゲームをまるごと制作。', 'Mobile games from concept and characters to development.'],
-  ['Excel・Word・PowerPoint資料作成', 'Excel, Word and PowerPoint documents', '表計算・集計、文書・マニュアル、プレゼン資料の作成。', 'Spreadsheets, documents and manuals, and presentation decks.'],
-  ['音楽制作', 'Music production', '作曲・BGM制作。自社レーベル 裕輝レコード（Yuki Record）からのリリースも可能。', 'Composing and background music, with release on our own label, Yuki Record.'],
-  ['動画制作・動画編集', 'Video production and editing', '企画・撮影・制作から、お手持ちの素材の編集まで。', 'Planning, shooting and producing video, or editing your footage.'],
-  ['コーポレートサイト制作', 'Company websites', '更新しやすく、スマホ対応が標準のコーポレートサイト。', 'Company websites that are easy to update and mobile-ready as standard.'],
-  ['3Dキャラクター・Web演出', '3D mascots for websites', '動いて反応する3Dキャラクターをサイトに。', 'Live 3D characters that move and react on your website.'],
-  ['セキュリティアプリ開発', 'Security apps', '巡回記録・報告書・シフト連絡など、警備の現場の業務をアプリに。', 'Apps for security work: patrol logs, incident reports and shift messages.'],
-  ['業務アプリ・スマホアプリ開発', 'Business and mobile apps', '社内の申請・管理ツールからお客さま向けアプリまで。', 'From internal request and admin tools to customer-facing apps.'],
-  ['ロゴデザイン', 'Logo design', 'ロゴ・シンボルのデザイン。', 'Logos, marks and identity.'],
-  ['UI/UXデザイン', 'UI/UX design', '画面設計と使いやすさの設計。', 'Screen design and usability.'],
-  ['グラフィックデザイン', 'Graphic design', '印刷物・Web素材のデザイン。', 'Print and digital graphics.'],
+  ['ゲーム制作', 'Game development', '企画・キャラクター・開発まで、スマホゲームをまるごと制作。', 'Mobile games from concept and characters to development.', 'game'],
+  ['Excel・Word・PowerPoint資料作成', 'Excel, Word and PowerPoint documents', '表計算・集計、文書・マニュアル、プレゼン資料の作成。', 'Spreadsheets, documents and manuals, and presentation decks.', 'office'],
+  ['音楽制作', 'Music production', '作曲・BGM制作。自社レーベル 裕輝レコード（Yuki Record）からのリリースも可能。', 'Composing and background music, with release on our own label, Yuki Record.', 'music'],
+  ['動画制作・動画編集', 'Video production and editing', '企画・撮影・制作から、お手持ちの素材の編集まで。', 'Planning, shooting and producing video, or editing your footage.', 'video'],
+  ['コーポレートサイト制作', 'Company websites', '更新しやすく、スマホ対応が標準のコーポレートサイト。', 'Company websites that are easy to update and mobile-ready as standard.', 'website'],
+  ['3Dキャラクター・Web演出', '3D mascots for websites', '動いて反応する3Dキャラクターをサイトに。', 'Live 3D characters that move and react on your website.', '3d-character'],
+  ['セキュリティアプリ開発', 'Security apps', '巡回記録・報告書・シフト連絡など、警備の現場の業務をアプリに。', 'Apps for security work: patrol logs, incident reports and shift messages.', 'security-app'],
+  ['業務アプリ・スマホアプリ開発', 'Business and mobile apps', '社内の申請・管理ツールからお客さま向けアプリまで。', 'From internal request and admin tools to customer-facing apps.', 'app'],
+  ['ロゴデザイン', 'Logo design', 'ロゴ・シンボルのデザイン。', 'Logos, marks and identity.', 'logo'],
+  ['UI/UXデザイン', 'UI/UX design', '画面設計と使いやすさの設計。', 'Screen design and usability.', 'design'],
+  ['グラフィックデザイン', 'Graphic design', '印刷物・Web素材のデザイン。', 'Print and digital graphics.', 'design'],
 ];
 
 export function structuredData(l) {
@@ -114,7 +114,7 @@ export function structuredData(l) {
       areaServed: { '@type': 'Country', name: 'Japan' },
     },
     seller: { '@id': ORG },
-    url: `${page}#aisle-web`,
+    url: `${SITE}${l === 'en' ? '/en' : ''}/services/lp`,
   };
 
   return {
@@ -158,10 +158,12 @@ export function structuredData(l) {
           name: T(l, '裕輝ラボの制作メニュー', 'What Yuki Lab makes'),
           itemListElement: [
             lpPlan,
-            ...SERVICES.map(([nja, nen, dja, den]) => ({
+            ...SERVICES.map(([nja, nen, dja, den, slug]) => ({
               '@type': 'Offer',
+              url: `${SITE}${l === 'en' ? '/en' : ''}/services/${slug}`,
               itemOffered: {
                 '@type': 'Service',
+                url: `${SITE}${l === 'en' ? '/en' : ''}/services/${slug}`,
                 name: T(l, nja, nen),
                 description: T(l, dja, den),
                 provider: { '@id': ORG },
@@ -212,6 +214,8 @@ export function structuredData(l) {
         alternateName: [T(l, 'Yuki Lab', '裕輝ラボ'), 'ゆうきラボ', 'yukilab.co'],
         inLanguage: ['ja', 'en'],
         publisher: { '@id': ORG },
+        // the main sections of the site, so search engines and AI see its structure
+        hasPart: ['services', 'games', 'faq', 'glossary', 'yukizo', 'kobe', 'company', 'record'].map((p) => ({ '@type': 'WebPage', url: `${SITE}/${p}` })),
       },
       {
         '@type': 'WebPage',
@@ -241,8 +245,9 @@ export function structuredData(l) {
             description: T(l, g.dja, g.den),
             genre: g.genre,
             gamePlatform: g.web ? ['iOS', 'Android', 'Web browser'] : ['iOS', 'Android'],
-            url: `https://apps.apple.com/jp/app/id${g.apple}`,
-            sameAs: [`https://play.google.com/store/apps/details?id=${g.play}`, ...(g.web ? [g.web] : [])],
+            '@id': `${SITE}${l === 'en' ? '/en' : ''}/games/${g.slug}#game`,
+            url: `${SITE}${l === 'en' ? '/en' : ''}/games/${g.slug}`,
+            sameAs: [`https://apps.apple.com/jp/app/id${g.apple}`, `https://play.google.com/store/apps/details?id=${g.play}`, ...(g.web ? [g.web] : [])],
             inLanguage: 'ja',
             isAccessibleForFree: true,
             author: { '@id': ORG },

@@ -1689,3 +1689,11 @@ html[lang="en"] .pop-note p { font-size: 16.5px; }
 @keyframes lp-pop{from{opacity:0;transform:translateY(8px) rotate(-5deg) scale(.9)}to{opacity:1;transform:translateY(0) rotate(-5deg) scale(1)}}
 @media(max-width:700px){.lp-promo{grid-template-columns:1fr;padding:20px;gap:24px}.lp-promo-plan{padding:20px}.lp-promo h3{font-size:32px}}
 @media(prefers-reduced-motion:reduce){.lp-promo h3 em{animation:none}}
+
+/* "Learn more" links from each aisle to its service pages (/services/…) */
+.aisle-more { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 24px; }
+.aisle-more-h { font: 800 12px/1 var(--round); letter-spacing: 0.16em; color: var(--muted); margin-right: 4px; }
+.aisle-more a { display: inline-block; padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--navy-900); font: 700 13.5px/1.2 var(--round); text-decoration: none; }
+.aisle-more a:hover { border-color: var(--sky); color: var(--sky-700); }
+.aisle-dark .aisle-more-h { color: #aab4dc; }
+.aisle-dark .aisle-more a { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); color: #fff; }

@@ -10,6 +10,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { structuredData, companyStructuredData, recordStructuredData } from '../src/seo/schema.js';
+import { buildPages, STATIC_PAGES, UPDATED, SITE } from './pages.js';
 
 // Japanese-only extra pages and their structured data (each page's own FAQ, if any, becomes a FAQPage too)
 const EXTRA_PAGES = { company: companyStructuredData, record: recordStructuredData };
@@ -77,7 +78,7 @@ export function toEnglish(html) {
 }
 
 /** llms-full.txt = llms.txt + every FAQ answer on the site, in Japanese and English, for AI assistants. */
-async function writeLlmsFull(outDir, homeHtml) {
+async function writeLlmsFull(outDir, homeHtml, pages = []) {
   const base = await readFile(resolve(outDir, 'llms.txt'), 'utf8');
   const qa = (data) => (data?.mainEntity ?? []).map((x) => `### ${x.name}\n\n${x.acceptedAnswer.text}\n`).join('\n');
   let out = base.trimEnd() + '\n\n## FAQ（日本語） — https://yukilab.co/#faq\n\n' + qa(faqData(homeHtml, 'ja'));
@@ -86,7 +87,94 @@ async function writeLlmsFull(outDir, homeHtml) {
     const rec = await readFile(resolve(outDir, 'record.html'), 'utf8');
     out += '\n## 裕輝レコード FAQ — https://yukilab.co/record\n\n' + qa(faqData(rec, 'ja'));
   } catch {}
+  // every generated page in full (Japanese first, then English), without each page's front matter
+  for (const p of pages) out += `\n\n---\n\n<!-- ${p.url} -->\n\n` + p.md.replace(/^---[\s\S]*?---\n+/, '').replace(/^# /m, `# `) + `\nSource: ${p.url}\n`;
   await writeFile(resolve(outDir, 'llms-full.txt'), out);
+}
+
+const xmlEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** sitemap.xml: the static pages plus every generated page, with hreflang pairs and images. */
+function sitemap(pages) {
+  const entries = [
+    ...STATIC_PAGES.map((p) => ({ loc: SITE + (p.path === '/' ? '/' : p.path), alt: p.alt && { ja: SITE + (p.alt.ja === '/' ? '/' : p.alt.ja), en: SITE + p.alt.en }, image: p.image, priority: p.path === '/' ? '1.0' : '0.8' })),
+    ...pages.map((p) => ({
+      loc: p.url,
+      alt: { ja: p.url.replace('/en/', '/'), en: p.lang === 'en' ? p.url : p.url.replace(SITE, SITE + '/en') },
+      image: `/img/og/${p.key}.jpg`,
+      priority: p.key.includes('-') ? '0.7' : '0.8',
+    })),
+  ];
+  const body = entries.map((e) => `  <url>
+    <loc>${xmlEsc(e.loc)}</loc>
+    <lastmod>${UPDATED}</lastmod>
+    <priority>${e.priority}</priority>${e.alt ? `
+    <xhtml:link rel="alternate" hreflang="ja" href="${xmlEsc(e.alt.ja)}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${xmlEsc(e.alt.en)}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${xmlEsc(e.alt.ja)}"/>` : ''}${e.image ? `
+    <image:image><image:loc>${xmlEsc(SITE + e.image)}</image:loc></image:image>` : ''}
+  </url>`).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${body}
+</urlset>
+`;
+}
+
+/** Atom feed of every page, so feed readers and AI crawlers that follow feeds find new pages. */
+function feed(pages) {
+  const entries = [...STATIC_PAGES.map((p) => ({ url: SITE + (p.path === '/' ? '/' : p.path), title: p.title, desc: p.title })), ...pages.map((p) => ({ url: p.url, title: p.title, desc: p.desc }))];
+  return `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
+  <title>裕輝ラボ（Yuki Lab）</title>
+  <subtitle>神戸の株式会社裕輝が運営するクリエイティブ部門・裕輝ラボのページ一覧と更新情報 / Pages and updates from Yuki Lab, Kobe</subtitle>
+  <link href="${SITE}/feed.xml" rel="self"/>
+  <link href="${SITE}/"/>
+  <id>${SITE}/</id>
+  <updated>${UPDATED}T00:00:00+09:00</updated>
+  <author><name>裕輝ラボ（株式会社裕輝）</name><uri>${SITE}/company</uri></author>
+  <icon>${SITE}/icon-192.png</icon>
+${entries.map((e) => `  <entry>
+    <title>${xmlEsc(e.title)}</title>
+    <link href="${xmlEsc(e.url)}"/>
+    <id>${xmlEsc(e.url)}</id>
+    <updated>${UPDATED}T00:00:00+09:00</updated>
+    <summary>${xmlEsc(e.desc)}</summary>
+  </entry>`).join('\n')}
+</feed>
+`;
+}
+
+/** Appends the list of every page (with its Markdown twin) to llms.txt. */
+async function extendLlms(outDir, pages) {
+  const file = resolve(outDir, 'llms.txt');
+  let txt = await readFile(file, 'utf8');
+  const line = (p) => `- [${p.title}](${p.url}): ${p.desc} — Markdown: ${p.url}.md`;
+  txt = txt.trimEnd() + '\n\n## Every page (日本語)\n\n' + pages.filter((p) => p.lang === 'ja').map(line).join('\n');
+  txt += '\n\n## Every page (English)\n\n' + pages.filter((p) => p.lang === 'en').map(line).join('\n') + '\n';
+  await writeFile(file, txt);
+}
+
+const qaPairs = (data) => (data?.mainEntity ?? []).map((x) => [x.name, x.acceptedAnswer.text]);
+
+/** Writes the generated pages, their Markdown twins, the sitemap, the feed and the llms.txt page list into dist/. */
+async function writeGeneratedPages(outDir, homeHtml) {
+  const company = await readFile(resolve(outDir, 'company.html'), 'utf8');
+  // reuse the built (hashed) stylesheets of the company page
+  const css = [...company.matchAll(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"/g)].map((m) => m[1]);
+  let recordFaq = [];
+  try { recordFaq = qaPairs(faqData(await readFile(resolve(outDir, 'record.html'), 'utf8'), 'ja')); } catch {}
+  const pages = buildPages({ css, publicDir: resolve(outDir), homeFaq: { ja: qaPairs(faqData(homeHtml, 'ja')), en: qaPairs(faqData(homeHtml, 'en')) }, recordFaq });
+  for (const p of pages) {
+    const file = resolve(outDir, p.file);
+    await mkdir(resolve(file, '..'), { recursive: true });
+    await writeFile(file, p.html);
+    await writeFile(file.replace(/\.html$/, '.md'), p.md);
+  }
+  await writeFile(resolve(outDir, 'sitemap.xml'), sitemap(pages));
+  await writeFile(resolve(outDir, 'feed.xml'), feed(pages));
+  await extendLlms(outDir, pages);
+  return pages;
 }
 
 export default function seoPages() {
@@ -109,6 +197,20 @@ export default function seoPages() {
     },
     // dev server: serve the English page at /en too
     configureServer(server) {
+      // generated pages (/services, /games/…, /en/faq …) and their .md twins
+      server.middlewares.use(async (req, res, next) => {
+        const path = req.url.split(/[?#]/)[0].replace(/\/$/, '');
+        if (!/^(\/en)?\/(services|games|yukizo|kobe|glossary|faq)(\/|\.md|$)/.test(path)) return next();
+        try {
+          const home = await readFile(resolve(root, 'index.html'), 'utf8');
+          const pages = buildPages({ css: ['/src/site/store.css', '/src/site/company.css'], publicDir: resolve(root, 'public'), homeFaq: { ja: qaPairs(faqData(home, 'ja')), en: qaPairs(faqData(home, 'en')) } });
+          const md = path.endsWith('.md');
+          const page = pages.find((p) => p.path === path.replace(/\.md$/, ''));
+          if (!page) return next();
+          res.setHeader('Content-Type', md ? 'text/markdown; charset=utf-8' : 'text/html; charset=utf-8');
+          res.end(md ? page.md : page.html);
+        } catch (e) { next(e); }
+      });
       server.middlewares.use(async (req, res, next) => {
         if (!/^\/en\/?(\?|#|$)/.test(req.url)) return next();
         try {
@@ -125,7 +227,8 @@ export default function seoPages() {
       await mkdir(resolve(outDir, 'en'), { recursive: true });
       await writeFile(resolve(outDir, 'en', 'index.html'), toEnglish(html));
       await writeFile(file, stripEn(html));
-      await writeLlmsFull(outDir, html);
+      const pages = await writeGeneratedPages(outDir, html);
+      await writeLlmsFull(outDir, html, pages);
     },
   };
 }

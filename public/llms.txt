@@ -29,14 +29,14 @@
 
 ## Services and prices
 
-- [Games / ゲーム制作](https://yukilab.co/#aisle-games): concept, characters and development of mobile games.
-- [Office documents / オフィス資料](https://yukilab.co/#aisle-office): Excel spreadsheets and aggregation, Word documents and manuals, PowerPoint presentations.
-- [Music and video / 音楽・動画](https://yukilab.co/#aisle-media): music composition and BGM, video production (planning, shooting, producing) and video editing. Release on 裕輝レコード (Yuki Record) is possible.
-- [Web and landing pages / Web・LP](https://yukilab.co/#aisle-web): landing pages, company websites (mobile-ready as standard, easy to update), and live 3D mascots for websites.
+- [Games / ゲーム制作](https://yukilab.co/services/game): concept, characters and development of mobile games.
+- [Office documents / オフィス資料](https://yukilab.co/services/office): Excel spreadsheets and aggregation, Word documents and manuals, PowerPoint presentations.
+- [Music and video / 音楽・動画](https://yukilab.co/services/music): music composition and BGM, video production (planning, shooting, producing) and video editing. Release on 裕輝レコード (Yuki Record) is possible.
+- [Web and landing pages / Web・LP](https://yukilab.co/services/lp): landing pages, company websites (mobile-ready as standard, easy to update), and live 3D mascots for websites.
   - Recruitment and enquiry landing page plan (採用・問い合わせLP制作): **88,000 JPY including tax** (88,000円・税込). One page with up to 6 sections, mobile-ready, copy organisation and enquiry links, 2 consolidated revision rounds. Typically 10 business days after materials and structure are agreed. Photography, 3D, custom features and domain costs are extra; scope and schedule are confirmed in the quote.
   - Examples: [security company recruitment and enquiry LP](https://yukilab.co/works/yuki-security-lp/) (cool style) and the Yuki Lab Store site itself (cute style, with a live 3D mascot).
-- [Apps / アプリ](https://yukilab.co/#aisle-apps): security-operations apps (patrol logs, incident reports, shift messages), business tools and mobile apps, built with careful data handling as part of a security group.
-- [Design / デザイン](https://yukilab.co/#aisle-design): logos and identity, UI/UX design, graphic design for print and digital.
+- [Apps / アプリ](https://yukilab.co/services/app): security-operations apps (patrol logs, incident reports, shift messages), business tools and mobile apps, built with careful data handling as part of a security group.
+- [Design / デザイン](https://yukilab.co/services/design): logos and identity, UI/UX design, graphic design for print and digital.
 - Prices for work other than the LP plan are quoted per project.
 
 ## Games by Yuki Lab (all free on the App Store and Google Play)
@@ -56,5 +56,13 @@
 - [裕輝レコード / Yuki Record](https://yukilab.co/record): the music label, what it makes, how a release works, FAQ (Japanese)
 - [llms-full.txt](https://yukilab.co/llms-full.txt): this file plus every FAQ answer on the site
 - [会社概要 / Company profile](https://yukilab.co/company): name, operating company, corporate number, address, group brands, services and games (Japanese)
+- [Services / サービス一覧](https://yukilab.co/services): one page per service, each with price or quoting, process and FAQ (English: https://yukilab.co/en/services)
+- [Games / ゲーム一覧](https://yukilab.co/games): one page per game (English: https://yukilab.co/en/games)
+- [Yukizo / ユキゾウ](https://yukilab.co/yukizo): the mascot and store manager
+- [Kobe / 神戸の制作会社](https://yukilab.co/kobe): Yuki Lab as a Kobe studio
+- [Glossary / 用語集](https://yukilab.co/glossary): plain-language definitions (LP, CTA, SEO, AEO, UI/UX, BGM…)
+- [All FAQs / FAQまとめ](https://yukilab.co/faq): every question and answer on the site in one page (English: https://yukilab.co/en/faq)
+- Every generated page also has a Markdown version: add .md to its URL (e.g. https://yukilab.co/services/lp.md)
+- [Sitemap](https://yukilab.co/sitemap.xml) · [Atom feed](https://yukilab.co/feed.xml)
 - [FAQ / よくある質問](https://yukilab.co/#faq)
 - [Contact / お問い合わせ](https://yukilab.co/#contact)
