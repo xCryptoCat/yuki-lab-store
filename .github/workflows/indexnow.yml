@@ -1,0 +1,25 @@
+# After each push to main (which Vercel deploys to production), tell Bing, Yandex, Naver, Seznam and other
+# IndexNow search engines (and through them, AI search built on their indexes) that every page in the sitemap changed.
+# The key file is public/af20331e98a288d23acab0c3c09c1f2e.txt.
+name: IndexNow ping
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for the Vercel production deploy
+        run: sleep 240
+      - name: Submit every sitemap URL to IndexNow
+        run: |
+          set -eu
+          KEY=af20331e98a288d23acab0c3c09c1f2e
+          curl -fsS https://yukilab.co/sitemap.xml -o sitemap.xml
+          URLS=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed -e 's/<loc>//' -e 's/<\/loc>//' | jq -R . | jq -sc .)
+          echo "Submitting $(echo "$URLS" | jq length) URLs"
+          BODY=$(jq -nc --arg key "$KEY" --argjson urls "$URLS" '{host:"yukilab.co", key:$key, keyLocation:("https://yukilab.co/" + $key + ".txt"), urlList:$urls}')
+          curl -sS -w '\nHTTP %{http_code}\n' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$BODY"
